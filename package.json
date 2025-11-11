@@ -1,0 +1,28 @@
+{
+  "name": "e-comerce-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm test",
+    "build": "tsc",
+    "dev": "dotenv -e .env -- ts-node-dev --respawn src/index.ts",
+    "prisma:generate": "dotenv -e .env -- npx prisma generate",
+    "prisma:migrate-dev": "dotenv -e .env -- npx prisma migrate dev --name init"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.2",
+    "@types/express": "^5.0.5",
+    "@types/node": "^24.10.0",
+    "dotenv-cli": "^11.0.0",
+    "prisma": "^6.19.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "express": "^5.1.0"
+  }
+}

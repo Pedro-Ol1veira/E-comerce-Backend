@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    container_name: EcomerceDb
+    restart: always
+    environment:
+      POSTGRES_USER: E-comerce
+      POSTGRES_PASSWORD: 120802p
+      POSTGRES_NAME: E-comerce
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api: 
+    build:
+      context: . 
+    container_name: express_api
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://E-comerce:120802p@db:5432/E-comerce
+      NODE_ENV: development
+    depends_on:  
+      - db
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    command: ["sh", "-c", "npx prisma migrate deploy && npm run dev"]
+    
+volumes:
+  postgres_data:
+    driver: local
