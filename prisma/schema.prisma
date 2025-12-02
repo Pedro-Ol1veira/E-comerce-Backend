@@ -12,5 +12,24 @@ datasource db {
 model User {
   id String @id @default(uuid()) 
   name String
+  lastName String
+  email String @unique
+  cpf String @unique
+  phone String @unique
   password String
+  Addresses Address[]
+}
+
+model Address {
+  id String @id @default(uuid())
+  bairro String
+  cep String
+  estado String
+  localidade String
+  logradouro String
+  regiao String
+  uf String
+  complemento String
+  user User @relation(fields: [userId], references: [id]) 
+  userId String
 }

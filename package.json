@@ -7,7 +7,7 @@
     "build": "tsc",
     "dev": "dotenv -e .env -- ts-node-dev --respawn src/index.ts",
     "prisma:generate": "dotenv -e .env -- npx prisma generate",
-    "prisma:migrate-dev": "dotenv -e .env -- npx prisma migrate dev --name init"
+    "prisma:migrate-dev": "dotenv -e .env -- npx prisma migrate dev"
   },
   "author": "",
   "license": "ISC",
