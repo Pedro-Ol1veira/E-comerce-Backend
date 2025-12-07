@@ -2,12 +2,17 @@
   "extends": "@tsconfig/node22/tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "target": "es2022",
     "rootDir": "./",
     "typeRoots": ["./node_modules/@types", "./src/types"],
     "strictPropertyInitialization": false,
     "experimentalDecorators": true, 
     "emitDecoratorMetadata": true,
-    "isolatedModules": true 
+    "isolatedModules": false,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true 
   },
   "include": ["**/*.ts"],
   "exclude": ["dist"]
