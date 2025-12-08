@@ -45,3 +45,33 @@ export const validarCpf = (cpf: string): boolean => {
 
     return true;
 }
+
+export const validarEmail = (email: string): boolean => {
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!email) {
+        return false;
+    }
+
+    return emailRegex.test(email);
+}
+
+export const validarTelefone = (telefone: string): boolean => {
+    const telefoneLimpo = telefone.replace(/[^\d]/g, '');
+
+    
+    
+    const telefoneRegex = /^(\d{2})(\d{8,9})$/;
+
+    if (telefoneLimpo.length < 10 || telefoneLimpo.length > 11) {
+        return false;
+    }
+
+    if (telefoneLimpo.length === 11) {
+        if (telefoneLimpo[2] !== '9') {
+            return false;
+        }
+    }
+    
+    return telefoneRegex.test(telefoneLimpo);
+}
