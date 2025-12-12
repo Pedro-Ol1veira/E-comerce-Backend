@@ -3,6 +3,7 @@ import { registerOutput } from "../DTOs/registerOutput";
 import { IUserService } from "./IUserService";
 import { userRepository } from "../repositories/userRepository";
 import { ConflictError } from "../../../errors/ConflictError";
+import { hashSync } from "bcrypt";
 
 const createUser = async (data: registerDTO): Promise<registerOutput> => {
     const checkCpf = await userRepository.findByCPF(data.cpf);
@@ -15,6 +16,8 @@ const createUser = async (data: registerDTO): Promise<registerOutput> => {
         throw new ConflictError("E-mail já cadastrado");
     }
 
+    const hashPassword = hashSync(data.password, 12)
+    data.password = hashPassword;
     const newUser = userRepository.createUser(data);
     return newUser;
 }

@@ -10,7 +10,7 @@ const createUser = async (req: Request, res: Response) => {
         res.status(201).json(result);
     } catch (error: any) {
         if(!error.status) {
-            res.status(500).json({erros: ["Ocoreu o erro no servidor"]});
+            res.status(500).json({erros: error.message});
             return;
         }
 
