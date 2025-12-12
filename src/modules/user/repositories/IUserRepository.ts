@@ -6,4 +6,5 @@ export interface IUserRepository {
     createUser(data: registerDTO): Promise<registerOutput>;
     findByEmail(email: string): Promise<findUserOutput | null>;
     findByCPF(cpf: string): Promise<findUserOutput | null>;
+    findByPhone(phone: string): Promise<findUserOutput | null>;
 }

@@ -37,13 +37,24 @@ const findByCPF = async (cpf: string): Promise<findUserOutput | null> => {
             lastName: true
         }
     });
-    const test = prisma
     return user;
 }
 
+const findByPhone = async (phone: string): Promise<findUserOutput | null> => {
+    const user = await prisma.user.findUnique({
+        where: {phone},
+        select: {
+            name: true,
+            lastName: true
+        }
+    });
+
+    return user;
+}
 
 export const userRepository: IUserRepository = {
     createUser,
     findByEmail,
-    findByCPF
+    findByCPF,
+    findByPhone
 }

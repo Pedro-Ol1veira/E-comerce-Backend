@@ -16,6 +16,11 @@ const createUser = async (data: registerDTO): Promise<registerOutput> => {
         throw new ConflictError("E-mail já cadastrado");
     }
 
+    const checkPhone = await userRepository.findByPhone(data.phone);
+    if(checkPhone) {
+        throw new ConflictError("Telefone já cadastrado");
+    }
+
     const hashPassword = hashSync(data.password, 12)
     data.password = hashPassword;
     const newUser = userRepository.createUser(data);
