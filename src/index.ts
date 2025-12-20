@@ -16,10 +16,10 @@ app.get('/api/', (req: Request, res: Response) => {
 })
 app.get('/api-docs', swaggerUI.setup(swaggerSpec, {
     explorer: true,
-    customCssUrl: 'https://unpkg.com/swagger-ui-dist/swagger-ui.css',
+    customCssUrl: 'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui.min.css',
     customJs: [
-      'https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js',
-      'https://unpkg.com/swagger-ui-dist/swagger-ui-standalone-preset.js'
+        "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-bundle.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-standalone-preset.js"
     ]
 }));
 
